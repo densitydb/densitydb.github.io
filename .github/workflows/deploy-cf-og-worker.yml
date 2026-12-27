@@ -18,21 +18,25 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: kavigupta/urbanstats
-          ref: efaa72f22ef015fa240fabcd7c1a27f335c7f9e0
+          ref: b7107467faaa0a640bf867fd8da0d622f83e76f4
           token: ${{ secrets.URBANSTATS_TOKEN }}
           # Everything the Worker bundles lives under react/.
           sparse-checkout: react
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: react/package.json
 
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: react/package-lock.json
+          cache: pnpm
+          cache-dependency-path: react/pnpm-lock.yaml
 
       - name: Install dependencies
         working-directory: react
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Deploy
         working-directory: react/cf-og-worker
