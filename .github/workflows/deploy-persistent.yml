@@ -24,4 +24,4 @@ jobs:
           (umask 077; base64 --decode <<< "$DEPLOY_KEY" > "$RUNNER_TEMP/key")
           echo "$HOST_KEY" > "$RUNNER_TEMP/known_hosts"
           ssh -i "$RUNNER_TEMP/key" -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ServerAliveInterval=30 \
-            root@persistent.urbanstats.org 883acabcd5ced59f966080d6e368f79907ef6963
+            root@persistent.urbanstats.org 53ba5b71991692c346be686e5c3ca6f7ccae4ad4
